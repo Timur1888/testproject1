@@ -10,7 +10,7 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false
+        ignoreCertErrors: false
         ui5:
           path:
             - /resources
@@ -18,8 +18,7 @@ server:
           url: https://ui5.sap.com
         backend:
           - path: /backend
-            pathReplace: /application/api/v1
-            destination: CLARC_BACKEND
+            destination: TEST_BACKEND
 
     - name: fiori-tools-appreload
       afterMiddleware: compression

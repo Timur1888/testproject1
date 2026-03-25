@@ -10,30 +10,23 @@ sap.ui.define([
             this._loadMetadata();
         },
 
-        _loadMetadata: async function () {
-            try {
-                // /backend/application/api/v1/iam/login
-                // /backend/application/api/v1/documenthub/document(3XfR-q5oRSK_wRviCc5dYg)                https://test.app.clarc.com:443/application/api/v1/documenthub/document(KUhtVDdAT2KiqNaWQkuGBg)
-                // /backend/application/api/v1/iam/oauth/token
-                const oResponse = await fetch("/backend/documenthub/document(KUhtVDdAT2KiqNaWQkuGBg)", {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json"
-                    }
-                });
-
-                if (!oResponse.ok) {
-                    throw new Error("HTTP " + oResponse.status + " " + oResponse.statusText);
+        _loadMetadata: async function () {              
+            $.ajax({
+                type: "GET",
+                url: "/backend/application/api/v1/documenthub/$metadata",
+                headers: {
+                    "Accept": "application/json"
+                },
+                success: function (oData) {
+                    console.log("Success", oData);
+                    MessageToast.show("Metadata erfolgreich geladen");
+                },
+                error: function (err) {
+                    console.log("Error", err);
+                    MessageBox.error("Fehler beim Laden von Metadata");
                 }
+            });
 
-                const sText = await oResponse.text();
-
-                console.log("Metadata response:", sText);
-                MessageToast.show("Metadata erfolgreich geladen");
-            } catch (oError) {
-                console.error("Fehler beim Laden von Metadata:", oError);
-                MessageBox.error("Fehler beim Laden von Metadata: " + oError.message);
-            }
         }
     });
 });
