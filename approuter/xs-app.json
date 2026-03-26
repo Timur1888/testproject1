@@ -3,7 +3,7 @@
   "authenticationMethod": "route",
   "routes": [
     {
-      "source": "^/backend/(.*)$",
+      "source": "^/application/(.*)$",
       "target": "/$1",
       "destination": "TEST_BACKEND",
       "authenticationType": "none",

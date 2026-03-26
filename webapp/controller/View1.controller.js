@@ -13,7 +13,7 @@ sap.ui.define([
         _loadMetadata: async function () {              
             $.ajax({
                 type: "GET",
-                url: "/backend/application/api/v1/documenthub/$metadata",
+                url: "/application/api/v1/documenthub/$metadata",
                 headers: {
                     "Accept": "application/json"
                 },
