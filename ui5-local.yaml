@@ -39,5 +39,5 @@ server:
             - /test-resources
           url: https://ui5.sap.com
         backend:
-          - path: /backend
+          - path: /application
             destination: TEST_BACKEND

@@ -28,12 +28,6 @@
           }
         }
       }
-    },
-    "dataSources": {
-      "clarc": {
-        "uri": "/backend/",
-        "type": "JSON"
-      }
     }
   },
   "sap.ui": {
