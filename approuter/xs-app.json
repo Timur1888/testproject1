@@ -4,10 +4,9 @@
   "routes": [
     {
       "source": "^/application/(.*)$",
-      "target": "/$1",
+      "target": "/application/$1",
       "destination": "TEST_BACKEND",
-      "authenticationType": "none",
-      "csrfProtection": false
+      "authenticationType": "xsuaa"
     },
     {
       "source": "^/resources/(.*)$",
