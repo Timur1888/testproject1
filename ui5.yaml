@@ -18,7 +18,7 @@ server:
           url: https://ui5.sap.com
         backend:
           - path: /application
-            destination: TEST_BACKEND
+            destination: CCI001_PRODUCTIVE_Auth2Credential
 
     - name: fiori-tools-appreload
       afterMiddleware: compression
