@@ -1,7 +1,15 @@
 {
   "xsappname": "testproject1",
-  "tenant-mode": "dedicated",
-  "description": "Security profile of called application",
-  "scopes": [],
+  "tenant-mode": "shared",
+  "description": "Security profile of multitenant application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Callback",
+      "description": "Callback scope for SaaS provisioning",
+      "grant-as-authority-to-apps": [
+        "$XSAPPNAME(application,sap-provisioning,tenant-onboarding)"
+      ]
+    }
+  ],
   "role-templates": []
 }
