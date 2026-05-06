@@ -63,7 +63,6 @@ modules:
               ServiceInstanceName: testproject1-xsuaa-service
               ServiceKeyName: testproject1-uaa-key
               sap.cloud.service: testproject1
-              
     build-parameters:
       no-source: true
 
@@ -74,10 +73,6 @@ modules:
       - name: testproject1-destination-service
       - name: testproject1-uaa
       - name: testproject1-repo-runtime
-    provides:
-      - name: testproject1-approuter-api
-        properties:
-          app-url: ${default-url}
     properties:
       TENANT_HOST_PATTERN: "^(.*)-cto-balzuweit-gmbh-billing-dev-5uwgy3of-dev-testproject1b59ac45.cfapps.eu30.hana.ondemand.com"
     parameters:
@@ -126,11 +121,11 @@ resources:
       service: html5-apps-repo
       service-name: testproject1-html5-runtime-service
       service-plan: app-runtime
+
   - name: testproject1-saas-registry
     type: org.cloudfoundry.managed-service
     requires:
       - name: testproject1-uaa
-      - name: testproject1-approuter-api
     parameters:
       service: saas-registry
       service-plan: application
@@ -141,8 +136,7 @@ resources:
         description: testproject1 SaaS Application
         category: Custom
         appUrls:
-          onSubscription: https://~{testproject1-approuter-api/app-url}/saas/tenants/{tenantId}
+          onSubscription: https://test.app.clarc.com/application/api/v1/saas/tenants/{tenantId}
           onSubscriptionAsync: false
-          onUnSubscription: https://~{testproject1-approuter-api/app-url}/saas/tenants/{tenantId}
+          onUnSubscription: https://test.app.clarc.com/application/api/v1/saas/tenants/{tenantId}
           onUnSubscriptionAsync: false
-          getDependencies: https://~{testproject1-approuter-api/app-url}/saas/dependencies

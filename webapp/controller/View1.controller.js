@@ -7,8 +7,7 @@ sap.ui.define([
 
     return Controller.extend("testproject1.controller.View1", {
         onInit: function () {
-            // this._loadMetadata();
-            this._makeProvisioning();
+            //  this._loadMetadata();
         },
 
         _loadMetadata: async function () {
@@ -29,17 +28,5 @@ sap.ui.define([
             });
 
         },
-        _makeProvisioning: async function () {
-            await fetch("/saas/tenants/test123", {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    subscribedTenantId: "test123",
-                    subscribedSubdomain: "test"
-                })
-            });
-        }
     });
 });
